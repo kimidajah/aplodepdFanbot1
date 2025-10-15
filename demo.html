@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kotlin Hello World - Demo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        .endpoint {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid #4CAF50;
+        }
+        .endpoint h3 {
+            margin: 0 0 10px 0;
+            color: #4CAF50;
+        }
+        .url {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            word-break: break-all;
+        }
+        .response {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            white-space: pre-wrap;
+        }
+        .status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        .status.running {
+            background: #4CAF50;
+            color: white;
+        }
+        .status.stopped {
+            background: #f44336;
+            color: white;
+        }
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .tech-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .instructions h3 {
+            color: #FFD700;
+            margin-top: 0;
+        }
+        .step {
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+        .step-number {
+            background: #FFD700;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 50%;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Kotlin Hello World Application</h1>
+        
+        <div style="text-align: center; margin-bottom: 30px;">
+            <span class="status stopped">❌ Application Stopped</span>
+            <p>Install Java 17+ and run the application to see it in action!</p>
+        </div>
+
+        <div class="tech-stack">
+            <div class="tech-item">☕ Java 17+</div>
+            <div class="tech-item">🐘 Kotlin</div>
+            <div class="tech-item">🌱 Spring Boot</div>
+            <div class="tech-item">🔧 Gradle</div>
+        </div>
+
+        <div class="instructions">
+            <h3>📋 Quick Setup Instructions</h3>
+            <div class="step">
+                <span class="step-number">1</span>
+                Install Java 17+ from <a href="https://adoptium.net/" target="_blank" style="color: #FFD700;">adoptium.net</a>
+            </div>
+            <div class="step">
+                <span class="step-number">2</span>
+                Download gradle-wrapper.jar to gradle/wrapper/ folder
+            </div>
+            <div class="step">
+                <span class="step-number">3</span>
+                Run: <code>.\gradlew.bat bootRun</code>
+            </div>
+            <div class="step">
+                <span class="step-number">4</span>
+                Open browser to http://localhost:8080/
+            </div>
+        </div>
+
+        <h2>📡 Available Endpoints</h2>
+        
+        <div class="endpoint">
+            <h3>🏠 Homepage</h3>
+            <div class="url">GET http://localhost:8080/</div>
+            <div class="response">Hello World! Selamat datang di aplikasi Kotlin Spring Boot!</div>
+        </div>
+
+        <div class="endpoint">
+            <h3>👋 Hello with Custom Name</h3>
+            <div class="url">GET http://localhost:8080/hello?name=Kotlin</div>
+            <div class="response">Hello Kotlin! Selamat datang di aplikasi Kotlin Spring Boot!</div>
+        </div>
+
+        <div class="endpoint">
+            <h3>📡 API Response (JSON)</h3>
+            <div class="url">GET http://localhost:8080/api/hello</div>
+            <div class="response">{
+    "message": "Hello World!",
+    "language": "Kotlin",
+    "framework": "Spring Boot",
+    "status": "success"
+}</div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <p>🎉 Once the application is running, you'll see the actual responses from your Kotlin Spring Boot application!</p>
+            <p>📁 Check the <code>QUICK_START.md</code> file for detailed setup instructions.</p>
+        </div>
+    </div>
+
+    <script>
+        // Simulate application status check
+        function checkAppStatus() {
+            fetch('http://localhost:8080/')
+                .then(response => {
+                    if (response.ok) {
+                        document.querySelector('.status').className = 'status running';
+                        document.querySelector('.status').textContent = '✅ Application Running';
+                        document.querySelector('.status').nextElementSibling.textContent = 'Application is running successfully!';
+                    }
+                })
+                .catch(error => {
+                    // Application not running, keep showing stopped status
+                });
+        }
+
+        // Check every 5 seconds
+        setInterval(checkAppStatus, 5000);
+    </script>
+</body>
+</html> 
